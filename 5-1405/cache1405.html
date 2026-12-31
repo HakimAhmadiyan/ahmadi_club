@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html manifest="1405.manifest" lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHMADI_CLUB | نصب کش فریمور 14.05</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){var p=e.lengthComputable?Math.round(e.loaded/e.total*100):0;var m=document.getElementById('msgs');if(m)m.textContent='در حال نصب کش آفلاین 14.05: '+p+'%';}
+function done(){var m=document.getElementById('msgs');if(m)m.textContent='کش فریمور 14.05 با موفقیت نصب شد؛ مرورگر را ببندید و دوباره باز کنید.';}
+if(window.applicationCache){window.applicationCache.addEventListener('progress',DLProgress,false);window.applicationCache.addEventListener('cached',done,false);window.applicationCache.addEventListener('updateready',done,false);window.applicationCache.addEventListener('error',function(){var m=document.getElementById('msgs');if(m)m.textContent='خطا در نصب کش؛ اتصال و نوع MIME فایل Manifest را بررسی کنید.';},false);}
+</script>
+<main class="host-shell">
+<header class="brand"><img class="brand-logo" src="ahmadi-club-logo.png" alt="AHMADI CLUB"><div class="brand-copy"><div class="eyebrow">AHMADI_CLUB • CONSOLE SERVICE</div><h1>PS4 GOLDHEN HOST</h1><p class="subtitle">OFFLINE CACHE • FIRMWARE 14.05</p></div></header>
+<section class="status-panel" aria-live="polite"><span class="status-dot"></span><h2 id="msgs">در حال نصب کش آفلاین 14.05...</h2></section>
+<footer class="credits"><span class="credits-label">AHMADI_CLUB</span><span class="credit-names">PS4 MULTI FIRMWARE HOST • OFFLINE CACHE</span><span class="footer-brand">GAMING &amp; REPAIR</span></footer>
+</main>
+</body>
+</html>

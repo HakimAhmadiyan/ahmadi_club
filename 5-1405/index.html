@@ -14,13 +14,57 @@ var isPS4 = match !== null;
 var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
+function start1405Host() {
+    if (!document.body) {
+        document.addEventListener("DOMContentLoaded", start1405Host, { once: true });
+        return;
+    }
+    var status = document.getElementById("msgs");
+    var doneKey = "ahmadi_club_1405_goldhen_done";
+    try {
+        if (sessionStorage.getItem(doneKey) === "1") {
+            status.textContent = "GoldHEN قبلاً با همین میزبان فعال شده؛ اجرای مجدد انجام نمی‌شود.";
+            return;
+        }
+    } catch (e) {}
+
+    if (status) status.textContent = "فریمور 14.05 شناسایی شد؛ در حال اجرای خودکار GoldHEN...";
+    var frame = document.createElement("iframe");
+    frame.title = "AHMADI_CLUB PS4 14.05 engine";
+    frame.setAttribute("aria-hidden", "true");
+    frame.style.cssText = "position:absolute;left:-10000px;top:0;width:2px;height:2px;border:0;opacity:0;pointer-events:none";
+    frame.src = "1405/index.html#auto";
+    document.body.appendChild(frame);
+
+    var poll = window.setInterval(function () {
+        try {
+            var d = frame.contentDocument;
+            if (!d) return;
+            var bodyState = d.body ? d.body.className : "";
+            var tag = d.getElementById("plGoldhenTag");
+            var tagText = tag ? (tag.textContent || "").trim().toUpperCase() : "";
+            if (bodyState.indexOf("done") !== -1 || tagText === "OK") {
+                try { sessionStorage.setItem(doneKey, "1"); } catch (e) {}
+                if (status) status.textContent = "GoldHEN با موفقیت اجرا شد.";
+                window.clearInterval(poll);
+            } else if (bodyState.indexOf("fail") !== -1) {
+                if (status) status.textContent = "اجرای GoldHEN ناموفق بود؛ گزارش خطا در موتور 14.05 ثبت شده است.";
+                window.clearInterval(poll);
+            }
+        } catch (e) {
+            if (status) status.textContent = "خطا در ارتباط با موتور 14.05؛ صفحه را دوباره بارگذاری کنید.";
+            window.clearInterval(poll);
+        }
+    }, 1000);
+}
+
 function onScriptError() {
     msgs.innerHTML = "فایل لازم پیدا نشد؛ کش مرورگر را پاک و دوباره نصب کنید.";
 }
 
 if (!isPS4) {
     document.addEventListener("DOMContentLoaded", () => {
-        msgs.innerHTML = "این میزبان برای PS4 و فریمورهای 5.05، 5.07 و 7.00 تا 14.02 است.";
+        msgs.innerHTML = "این میزبان برای PS4 و فریمورهای 5.05، 5.07 و 7.00 تا 14.05 است.";
     });
 } else {
     if (window.applicationCache.status == '0') {
@@ -28,6 +72,8 @@ if (!isPS4) {
             window.location.replace("cache505.html");
         } else if (fwNum >= 7.00 && fwNum <= 8.52) {
             window.location.replace("cache700.html");
+        } else if (fwNum == 14.05) {
+            window.location.replace("cache1405.html");
         } else if (fwNum >= 9.00 && fwNum <= 14.02) {
             window.location.replace("cachewobkot.html");
         } else {
@@ -49,6 +95,9 @@ if (!isPS4) {
             script.onerror = onScriptError;
             document.head.appendChild(script);
         }
+        else if (fwNum == 14.05) {
+            start1405Host();
+        }
         else if (fwNum >= 9.00 && fwNum <= 14.02) {
             var script = document.createElement('script');
             script.src = "src/main.js";
@@ -64,7 +113,7 @@ if (!isPS4) {
     <div class="brand-copy">
       <div class="eyebrow">AHMADI_CLUB • CONSOLE SERVICE</div>
       <h1>PS4 GOLDHEN HOST</h1>
-      <p class="subtitle">AUTO HOST • PS4 FIRMWARE 5.05 — 14.02</p>
+      <p class="subtitle">AUTO HOST • PS4 FIRMWARE 5.05 — 14.05</p>
     </div>
   </header>
 
