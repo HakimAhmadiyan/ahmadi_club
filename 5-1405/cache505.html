@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html manifest="505.manifest" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHMADI_CLUB | Offline Cache</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+</script>
+<main class="host-shell">
+  <header class="brand">
+    <img class="brand-logo" src="ahmadi-club-logo.png" alt="AHMADI CLUB">
+    <div class="brand-copy">
+      <div class="eyebrow">AHMADI_CLUB • CONSOLE SERVICE</div>
+      <h1>PS4 GOLDHEN HOST</h1>
+      <p class="subtitle">OFFLINE CACHE INSTALLATION</p>
+    </div>
+  </header>
+  <section class="status-panel" aria-live="polite">
+    <span class="status-dot"></span>
+    <h2 id="msgs">Starting Cache Installation...</h2>
+  </section>
+  <footer class="credits">
+    <span class="credits-label">AHMADI_CLUB</span>
+    <span class="credit-names">PS4 MULTI FIRMWARE HOST <span>•</span> OFFLINE CACHE</span>
+    <span class="footer-brand">GAMING &amp; REPAIR</span>
+  </footer>
+</main>
+</body>
+</html>

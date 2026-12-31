@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+html, body {
+  width: 100%; min-height: 100%; margin: 0;
+  background: #050914; color: #f4f8ff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+html { min-height: 100vh; }
+body {
+  min-height: 100vh; overflow-x: hidden; overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(0,111,255,.24), transparent 42%),
+    radial-gradient(ellipse at 12% 85%, rgba(0,65,190,.16), transparent 34%),
+    radial-gradient(ellipse at 88% 82%, rgba(0,160,255,.12), transparent 32%),
+    linear-gradient(145deg, #030711 0%, #07152c 48%, #030713 100%);
+  color: #f7fbff;
+}
+body:before, body:after {
+  content: ""; position: fixed; pointer-events: none; z-index: 0;
+}
+body:before {
+  inset: 0;
+  background: repeating-linear-gradient(120deg, transparent 0 84px, rgba(0,139,255,.035) 85px 86px, transparent 87px 170px);
+}
+body:after {
+  width: 70vw; height: 70vw; max-width: 780px; max-height: 780px;
+  left: 50%; top: 48%; transform: translate(-50%,-50%);
+  border: 1px solid rgba(0,135,255,.13); border-radius: 50%;
+  box-shadow: 0 0 80px rgba(0,105,255,.10), inset 0 0 70px rgba(0,105,255,.07);
+}
+.host-shell {
+  position: relative; z-index: 1; width: 100%; min-height: 100vh;
+  max-width: 1160px; margin: 0 auto; padding: 26px 28px 20px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.brand {
+  width: 100%; display: flex; align-items: center; justify-content: center;
+  gap: 22px; padding: 10px 0 18px;
+}
+.brand-logo {
+  display: block; width: 190px; height: 190px; object-fit: contain;
+  filter: drop-shadow(0 0 12px rgba(0,145,255,.55));
+}
+.brand-copy { text-align: left; }
+.eyebrow {
+  color: #25baff; font-size: 13px; font-weight: bold;
+  letter-spacing: 3px; margin-bottom: 9px;
+}
+.brand-copy h1 {
+  margin: 0; color: #fff; font-size: clamp(27px, 4vw, 43px);
+  line-height: 1.1; font-weight: 900; letter-spacing: 2px;
+  text-shadow: 0 0 22px rgba(0,128,255,.45);
+}
+.subtitle {
+  margin: 10px 0 0; color: #9db9dc; font-size: 14px;
+  letter-spacing: 3px; font-weight: bold;
+}
+.status-panel {
+  width: min(850px, 94%); min-height: 175px; margin: 12px auto 20px;
+  padding: 28px 26px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: linear-gradient(145deg, rgba(9,29,57,.92), rgba(3,12,27,.94));
+  border: 1px solid rgba(0,153,255,.72); border-radius: 18px;
+  box-shadow: 0 0 12px rgba(0,125,255,.22), 0 0 45px rgba(0,100,255,.13), inset 0 0 28px rgba(0,120,255,.08);
+}
+.status-dot {
+  width: 11px; height: 11px; margin-bottom: 18px; border-radius: 50%;
+  background: #19c5ff; box-shadow: 0 0 8px #00aaff, 0 0 20px #007bff;
+}
+#msgs {
+  max-width: 100%; margin: 0; color: #f5faff; font-size: clamp(19px, 2.6vw, 29px);
+  font-weight: 600; line-height: 1.45; overflow-wrap: anywhere;
+  text-shadow: 0 0 16px rgba(0,139,255,.35);
+}
+#msgs span { color: #ff587c !important; }
+.credits {
+  width: min(950px, 96%); margin-top: auto; padding: 18px 12px 8px;
+  border-top: 1px solid rgba(0,145,255,.35);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  text-align: center;
+}
+.credits-label { color: #6c9bc9; font-size: 11px; font-weight: bold; letter-spacing: 3px; }
+.credit-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; color: #d7e8ff; font-size: 14px; }
+.credit-names a { color: #28baff; text-decoration: none; }
+.footer-brand { color: #547da8; font-size: 11px; font-weight: bold; letter-spacing: 3px; }
+.footer-brand i { color: #10aaff; font-style: normal; }
+@media (max-width: 620px) {
+  .host-shell { padding: 15px 12px 14px; }
+  .brand { flex-direction: column; gap: 5px; padding: 2px 0 16px; }
+  .brand-logo { width: 155px; height: 155px; }
+  .brand-copy { text-align: center; }
+  .eyebrow { font-size: 10px; letter-spacing: 2px; }
+  .subtitle { font-size: 11px; letter-spacing: 2px; }
+  .status-panel { width: 100%; min-height: 150px; padding: 22px 15px; }
+  .credits { margin-top: 22px; }
+}
+@media (max-height: 650px) and (min-width: 621px) {
+  .host-shell { padding-top: 8px; padding-bottom: 8px; }
+  .brand-logo { width: 130px; height: 130px; }
+  .status-panel { min-height: 125px; margin: 5px auto 10px; }
+}
